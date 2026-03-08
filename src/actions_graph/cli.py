@@ -185,13 +185,19 @@ def audit(
             console.print(f"  [{style}]{level.value}: {count}[/{style}]")
 
 
+def _version_callback(value: bool) -> None:
+    if value:
+        console.print(f"actions-graph {__version__}")
+        raise typer.Exit()
+
+
 @app.callback()
 def main(
     version: Annotated[
-        bool, typer.Option("--version", "-v", help="Show version")
+        bool,
+        typer.Option(
+            "--version", "-v", help="Show version", callback=_version_callback, is_eager=True
+        ),
     ] = False,
 ) -> None:
     """Visualize your GitHub Actions dependency tree."""
-    if version:
-        console.print(f"actions-graph {__version__}")
-        raise typer.Exit()
