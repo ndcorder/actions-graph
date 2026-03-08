@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated, Optional
+from typing import Annotated
 
 import typer
 from rich.console import Console
@@ -67,15 +67,9 @@ def _resolve_workflows(
 
 @app.command()
 def tree(
-    files: Annotated[
-        Optional[list[Path]], typer.Argument(help="Workflow files to analyze")
-    ] = None,
-    depth: Annotated[
-        Optional[int], typer.Option("--depth", "-d", help="Maximum tree depth")
-    ] = None,
-    no_cache: Annotated[
-        bool, typer.Option("--no-cache", help="Disable caching")
-    ] = False,
+    files: Annotated[list[Path] | None, typer.Argument(help="Workflow files to analyze")] = None,
+    depth: Annotated[int | None, typer.Option("--depth", "-d", help="Maximum tree depth")] = None,
+    no_cache: Annotated[bool, typer.Option("--no-cache", help="Disable caching")] = False,
 ) -> None:
     """Show the dependency tree for workflow files."""
     from actions_graph.render import print_tree
@@ -92,15 +86,11 @@ def tree(
 
 @app.command()
 def export(
-    files: Annotated[
-        Optional[list[Path]], typer.Argument(help="Workflow files to analyze")
-    ] = None,
+    files: Annotated[list[Path] | None, typer.Argument(help="Workflow files to analyze")] = None,
     format: Annotated[
         str, typer.Option("--format", "-f", help="Export format: mermaid, dot, json")
     ] = "mermaid",
-    no_cache: Annotated[
-        bool, typer.Option("--no-cache", help="Disable caching")
-    ] = False,
+    no_cache: Annotated[bool, typer.Option("--no-cache", help="Disable caching")] = False,
 ) -> None:
     """Export dependency graph in various formats."""
     from actions_graph import export as export_mod
@@ -146,12 +136,8 @@ def diff(
 
 @app.command()
 def audit(
-    files: Annotated[
-        Optional[list[Path]], typer.Argument(help="Workflow files to analyze")
-    ] = None,
-    no_cache: Annotated[
-        bool, typer.Option("--no-cache", help="Disable caching")
-    ] = False,
+    files: Annotated[list[Path] | None, typer.Argument(help="Workflow files to analyze")] = None,
+    no_cache: Annotated[bool, typer.Option("--no-cache", help="Disable caching")] = False,
 ) -> None:
     """Show dependency tree with risk assessment."""
     from actions_graph.models import RiskLevel

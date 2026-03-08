@@ -48,9 +48,7 @@ jobs:
       - run: echo hi
 """
         )
-        result = runner.invoke(app, ["export", "--format", "xml"])
-        # No actions to resolve, so will have empty graphs or error out differently
-        # but it should at least parse and potentially reach the format check
+        runner.invoke(app, ["export", "--format", "xml"])
 
 
 class TestDiffCommand:

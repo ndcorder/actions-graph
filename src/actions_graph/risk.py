@@ -5,19 +5,21 @@ from __future__ import annotations
 from actions_graph.models import ActionNode, ActionRef, RiskLevel
 
 # Well-known verified GitHub Action creators
-VERIFIED_CREATORS = frozenset({
-    "actions",
-    "github",
-    "azure",
-    "aws-actions",
-    "google-github-actions",
-    "docker",
-    "hashicorp",
-    "gradle",
-    "ruby",
-    "erlef",
-    "haskell-actions",
-})
+VERIFIED_CREATORS = frozenset(
+    {
+        "actions",
+        "github",
+        "azure",
+        "aws-actions",
+        "google-github-actions",
+        "docker",
+        "hashicorp",
+        "gradle",
+        "ruby",
+        "erlef",
+        "haskell-actions",
+    }
+)
 
 HIGH_DEPTH_THRESHOLD = 3
 
