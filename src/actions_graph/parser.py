@@ -11,8 +11,7 @@ from actions_graph.models import ActionRef
 
 def parse_workflow_file(path: Path) -> list[ActionRef]:
     """Parse a workflow YAML file and return all action references."""
-    with open(path) as f:
-        data = yaml.safe_load(f)
+    data = yaml.safe_load(path.read_text())
     if not isinstance(data, dict):
         return []
     return parse_workflow_data(data)

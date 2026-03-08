@@ -127,3 +127,10 @@ class TestResolver:
         resolved = resolver.resolve([ref])
         assert ActionRef(owner="org", repo="a", ref="v1") in resolved
         assert ActionRef(owner="org", repo="b", ref="v1") in resolved
+
+    def test_malformed_yaml_does_not_crash(self):
+        resolver = self._make_resolver({"org/bad@v1": "{{invalid: yaml: [["})
+        ref = ActionRef(owner="org", repo="bad", ref="v1")
+        resolved = resolver.resolve([ref])
+        assert ref in resolved
+        assert resolved[ref].is_composite is False

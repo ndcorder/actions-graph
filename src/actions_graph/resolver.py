@@ -51,7 +51,10 @@ class Resolver:
         if yaml_content is None:
             return node
 
-        data = yaml.safe_load(yaml_content)
+        try:
+            data = yaml.safe_load(yaml_content)
+        except yaml.YAMLError:
+            return node
         is_composite, description, child_refs = parse_action_file_data(data)
         node.is_composite = is_composite
         node.description = description

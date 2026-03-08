@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Annotated
 
+import httpx
 import typer
 from rich.console import Console
 
@@ -47,20 +48,24 @@ def _resolve_workflows(
     all_roots = []
     all_resolved: dict = {}
 
-    for wf in files:
-        refs = parse_workflow_file(wf)
-        if not refs:
-            continue
-        resolved = resolver.resolve(refs)
-        assess_all(resolved)
-        g = build_graph(refs, resolved, workflow_name=wf.name)
-        graphs.append(g)
-        all_roots.extend(refs)
-        all_resolved.update(resolved)
-
-    if cache:
-        cache.close()
-    github.close()
+    try:
+        for wf in files:
+            refs = parse_workflow_file(wf)
+            if not refs:
+                continue
+            resolved = resolver.resolve(refs)
+            assess_all(resolved)
+            g = build_graph(refs, resolved, workflow_name=wf.name)
+            graphs.append(g)
+            all_roots.extend(refs)
+            all_resolved.update(resolved)
+    except httpx.HTTPError as e:
+        console.print(f"[red]GitHub API error: {e}[/red]")
+        raise typer.Exit(1) from None
+    finally:
+        if cache:
+            cache.close()
+        github.close()
 
     return all_roots, all_resolved, graphs
 
